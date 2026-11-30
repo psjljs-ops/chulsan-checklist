@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
 cfg = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 
-URL = f"https://{cfg['name']}.pages.dev"
+URL = cfg.get("url") or f"https://{cfg['name']}.pages.dev"
 TODAY = datetime.date.today().isoformat()
 e = lambda s: html.escape(str(s), quote=True)
 
